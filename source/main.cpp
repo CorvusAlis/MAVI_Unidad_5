@@ -3,40 +3,48 @@
 #endif
 
 #include "raylib.h"
+#include "Beyblade.h"
 
-int main(void)
+int main()
 {
-    // Inicializamos una ventana de 800x450 píxeles con un título personalizado
-    InitWindow(800, 450, "Proyecto MAVI");
+    //INIT
+    const int screenWidth = 800;
+    const int screenHeight = 600;
 
-    // Configuramos el framerate deseado (opcional, pero recomendado)
+    InitWindow(screenWidth, screenHeight, "BEYBLADE!");
+
+    //FRAME
     SetTargetFPS(60);
 
-    Color fondo = { 110, 100, 215, 255 };//color violeta personalizado
-    Color texto = DARKPURPLE;
+    Beyblade beyblade(
+        { 400.0f, 300.0f },   // Posición inicial
+        { 1.0f, 0.6f },       // Dirección inicial
+        200.0f,               // Velocidad inicial
+        64.0f,                // Radio
+        "assets/beyblade.png"
+    );
 
-    // Bucle principal del juego (se repite hasta que se cierre la ventana)
     while (!WindowShouldClose())
     {
-        // Iniciamos la etapa de dibujo
+        float deltaTime = GetFrameTime();
+        //EVENTOS
+        beyblade.ControlVelocidad();
+
+        //UPDATE
+        beyblade.Update(deltaTime, screenWidth, screenHeight);
+
+        //DRAW
         BeginDrawing();
+        ClearBackground(RAYWHITE);
 
-        // Limpiamos la pantalla 
-        ClearBackground(fondo);
+        DrawText("Flecha ARRIBA : Aumentar velocidad - Flecha ABAJO  : Disminuir velocidad", 20, 20, 18,DARKGRAY);
 
-		// Dibujamos un texto centrado, aca damos la posicion, el tamaño y el color
-        DrawText("Felicitaciones, ejecutaste tu primer proyecto con Raylib!!!", 90, 200, 20, texto);
+        beyblade.Draw();
 
-        // Dibujamos un rectángulo a modo decorativo
-        DrawRectangle(80, 190, 650, 40, Fade(DARKGREEN, 0.5f)); // Fondo semitransparente para resaltar el texto
-
-        // Finalizamos el dibujo
         EndDrawing();
     }
 
-    // Cerramos la ventana y liberamos recursos
     CloseWindow();
-
     return 0;
 }
 
